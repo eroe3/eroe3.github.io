@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Ethan Roe's Ethereal Raven | ITIS3135 | Introduction Form</title>
+		<link rel="icon" href="images/roedigital.png">
+		<link rel="stylesheet" href="styles/default.css">
+		<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+		<script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<!-- Shared course header and navigation are loaded from the components folder. -->
+		<div data-include="components/header.html"></div>
+		<main>
+			<h2>Introduction Form</h2>
+			<h3>Please Submit the Form Below</h3>
+			<p>Create an introduction page using the same structure and design as the course introduction.</p>
+			<!-- IDs connect labels and JavaScript behavior; classes group repeated name, course, link, and button layouts; divs provide layout-only wrappers. -->
+			<form id="introduction-form" action="#" method="post">
+				<fieldset>
+					<legend>Name and Mascot</legend>
+					<div class="form-grid">
+						<label for="first-name">First Name <input id="first-name" name="firstName" type="text" value="Ethan" placeholder="First name" required></label>
+						<label for="middle-name">Middle Name or Initial <input id="middle-name" name="middleName" type="text" value="" placeholder="Optional"></label>
+						<label for="nickname">Preferred Name <input id="nickname" name="nickname" type="text" value="" placeholder="Optional"></label>
+						<label for="last-name">Last Name <input id="last-name" name="lastName" type="text" value="Roe" placeholder="Last name" required></label>
+						<label for="mascot-adjective">Mascot Adjective <input id="mascot-adjective" name="mascotAdjective" type="text" value="Ethereal" placeholder="Mascot adjective" required></label>
+						<label for="mascot-animal">Mascot Animal <input id="mascot-animal" name="mascotAnimal" type="text" value="Raven" placeholder="Mascot animal" required></label>
+						<label for="divider">Divider <input id="divider" name="divider" type="text" value="|" placeholder="|, ~, ♥, etc." required></label>
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend>Picture and Statement</legend>
+					<label for="picture">Picture <input id="picture" name="picture" type="file" accept="image/*"></label>
+					<p class="field-help">Your current introduction image is used unless you upload another image.</p>
+					<figure class="form-picture-preview">
+						<img src="images/cliffethan.jpg" alt="Ethan hiking in the mountains">
+						<figcaption>Default introduction picture</figcaption>
+					</figure>
+					<label for="picture-alt">Picture Description <input id="picture-alt" name="pictureAlt" type="text" value="Ethan hiking in the mountains" placeholder="Describe the picture" required></label>
+					<label for="caption">Picture Caption <input id="caption" name="caption" type="text" value="Hiking near a mountain cliff." placeholder="Picture caption" required></label>
+					<label for="personal-statement">Personal Statement <textarea id="personal-statement" name="personalStatement" rows="4" placeholder="Introduce yourself" required>I am Ethan Roe, a cybersecurity student at UNC Charlotte who enjoys learning how technology works, spending time outdoors, playing games, and building practical web projects.</textarea></label>
+				</fieldset>
+
+				<fieldset>
+					<legend>Background Information</legend>
+					<label for="personal-background">Personal Background <textarea id="personal-background" name="personalBackground" rows="3" placeholder="Personal background" required>I'm from New York. I enjoy messing with my computer, the outdoors, playing games, and hanging with my friends.</textarea></label>
+					<label for="professional-background">Professional Background <textarea id="professional-background" name="professionalBackground" rows="3" placeholder="Professional background" required>I've worked multiple jobs, examples being a waiter, a cook, a retail associate, and I've also worked at a gas station and a liquor store.</textarea></label>
+					<label for="academic-background">Academic Background <textarea id="academic-background" name="academicBackground" rows="3" placeholder="Academic background" required>I am a cybersecurity major at UNC Charlotte.</textarea></label>
+					<label for="primary-computer">Primary Work Computer <textarea id="primary-computer" name="primaryComputer" rows="2" placeholder="Primary computer" required>MacBook running macOS.</textarea></label>
+					<label for="primary-location">Primary Work Location <textarea id="primary-location" name="primaryLocation" rows="2" placeholder="Primary work location" required>Charlotte, North Carolina.</textarea></label>
+					<label for="alternate-computer">Alternate Computer or Location <textarea id="alternate-computer" name="alternateComputer" rows="2" placeholder="Alternate computer or location" required>Windows desktop computer.</textarea></label>
+				</fieldset>
+
+				<fieldset>
+					<legend>Courses</legend>
+					<p>Add or remove courses as needed. Every visible course field is required.</p>
+					<div id="course-fields"></div>
+					<button id="add-course" type="button">Add Course</button>
+				</fieldset>
+
+				<fieldset>
+					<legend>Quote and Optional Details</legend>
+					<label for="quote">Quote <textarea id="quote" name="quote" rows="3" placeholder="Favorite quote" required>We're not just our failures. As much as they hurt, we learn from them. And we go out there and we do our best to make up for them...</textarea></label>
+					<label for="quote-author">Quote Author <input id="quote-author" name="quoteAuthor" type="text" value="Peter Parker" placeholder="Quote author" required></label>
+					<label for="funny-thing">Funny or Interesting Fact <input id="funny-thing" name="funnyThing" type="text" value="I enjoy skiing." placeholder="Optional"></label>
+					<label for="something-share">Something to Share <input id="something-share" name="somethingShare" type="text" value="" placeholder="Optional"></label>
+				</fieldset>
+
+				<fieldset>
+					<legend>Acknowledgment</legend>
+					<label for="acknowledgment">Acknowledgment Statement <textarea id="acknowledgment" name="acknowledgment" rows="3" placeholder="Acknowledgment statement" required>I understand that this is a public document, and I will not include anything I would not want others to see.</textarea></label>
+					<label for="acknowledgment-date">Acknowledgment Date <input id="acknowledgment-date" name="acknowledgmentDate" type="text" value="11/09/2026" placeholder="MM/DD/YYYY" required></label>
+				</fieldset>
+
+				<fieldset>
+					<legend>Profile Links</legend>
+					<div class="link-fields">
+						<label for="clt-link">CLT Web <input id="clt-link" name="cltLink" type="url" value="https://webpages.charlotte.edu/eroe3/itis3135/" placeholder="https://..." required></label>
+						<label for="github-io-link">GitHub.io <input id="github-io-link" name="githubIoLink" type="url" value="https://eroe3.github.io/itis3135/" placeholder="https://..." required></label>
+						<label for="github-link">GitHub <input id="github-link" name="githubLink" type="url" value="https://github.com/eroe3" placeholder="https://..." required></label>
+						<label for="fcc-link">freeCodeCamp <input id="fcc-link" name="fccLink" type="url" value="https://www.freecodecamp.org/certification/eroe3/responsive-web-design" placeholder="https://..." required></label>
+						<label for="codecademy-link">Codecademy <input id="codecademy-link" name="codecademyLink" type="url" value="https://www.codecademy.com/profiles/board9622751022" placeholder="https://..." required></label>
+						<label for="linkedin-link">LinkedIn <input id="linkedin-link" name="linkedinLink" type="url" value="https://www.linkedin.com/in/ethan-roe-63766b328/" placeholder="https://..." required></label>
+					</div>
+				</fieldset>
+
+				<div class="form-actions">
+					<button type="submit">Submit</button>
+					<button type="reset">Reset</button>
+					<button id="clear-form" type="button">Clear</button>
+				</div>
+				<fieldset>
+					<legend>Optional Exports</legend>
+					<p>Download the current form information in a reusable format.</p>
+					<div class="form-actions">
+						<button id="generate-html" type="button">Generate HTML</button>
+						<button id="generate-json" type="button">Generate JSON</button>
+						<button id="generate-xml" type="button">Generate XML</button>
+					</div>
+				</fieldset>
+			</form>
+		</main>
+		<!-- Shared course footer is loaded from the components folder. -->
+		<div data-include="components/footer.html"></div>
+		<script src="scripts/HTMLInclude.min.js"></script>
+		<script src="scripts/introduction.js"></script>
+	</body>
+</html>
