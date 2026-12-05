@@ -228,6 +228,26 @@ form {
 	flex: 1;
 }
 
+.generated-code {
+	margin: 1rem 0 0;
+	padding: 1rem;
+	background: #e5f2f8;
+	border: 1px solid #91c8dc;
+	border-radius: 8px;
+}
+
+.generated-code label {
+	display: grid;
+	gap: 0.5rem;
+}
+
+.generated-code textarea {
+	min-height: 28rem;
+	font-family: "Courier New", Courier, monospace;
+	font-size: 0.9rem;
+	white-space: pre;
+}
+
 input,
 select,
 textarea,

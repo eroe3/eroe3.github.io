@@ -101,6 +101,7 @@ function getCourses() {
 }
 
 function collectIntroductionData() {
+	const pictureFile = document.getElementById("picture").files[0];
 	return {
 		firstName: getValue("first-name"),
 		middleName: getValue("middle-name"),
@@ -109,6 +110,7 @@ function collectIntroductionData() {
 		mascotAdjective: getValue("mascot-adjective"),
 		mascotAnimal: getValue("mascot-animal"),
 		divider: getValue("divider"),
+		img: pictureFile ? `images/${pictureFile.name}` : defaultImage,
 		pictureAlt: getValue("picture-alt"),
 		caption: getValue("caption"),
 		personalStatement: getValue("personal-statement"),
@@ -133,31 +135,114 @@ function escapeMarkup(value) {
 	return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
-function downloadText(filename, type, content) {
-	const link = document.createElement("a");
-	link.href = URL.createObjectURL(new Blob([content], { type }));
-	link.download = filename;
-	link.click();
-	URL.revokeObjectURL(link.href);
+function createHtmlCode(data) {
+	const nameParts = [data.firstName, data.nickname ? `'${data.nickname}'` : "", data.middleName, data.lastName].filter(Boolean);
+	const fullName = nameParts.join(" ");
+	const courseItems = data.courses.map((course) =>
+		`\t\t\t\t\t<li><strong>${escapeMarkup(course.department)} ${escapeMarkup(course.number)} - ${escapeMarkup(course.title)}:</strong> ${escapeMarkup(course.reason)}</li>`
+	).join("\n");
+	const optionalItems = [
+		data.funnyThing ? `\t\t\t\t<li><strong>Funny/Interesting Fact:</strong> ${escapeMarkup(data.funnyThing)}</li>` : "",
+		data.somethingToShare ? `\t\t\t\t<li><strong>Something I Would Like to Share:</strong> ${escapeMarkup(data.somethingToShare)}</li>` : ""
+	].filter(Boolean).join("\n");
+	const profileLinks = data.footerLinks.map((link) =>
+		`\t\t\t<a href="${escapeMarkup(link.url)}">${escapeMarkup(link.label)}</a>`
+	).join("\n");
+
+	return `<!DOCTYPE html>
+<html lang="en">
+\t<head>
+\t\t<meta charset="UTF-8">
+\t\t<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\t\t<title>${escapeMarkup(fullName)} | Introduction Form</title>
+\t</head>
+\t<body>
+\t\t<header>
+\t\t\t<h1>${escapeMarkup(fullName)} ${escapeMarkup(data.divider)} ${escapeMarkup(data.mascotAdjective)} ${escapeMarkup(data.mascotAnimal)}</h1>
+\t\t</header>
+\t\t<main>
+\t\t\t<h2>Introduction Form</h2>
+\t\t\t<h6>${escapeMarkup(fullName)} ${escapeMarkup(data.divider)} ${escapeMarkup(data.mascotAdjective)} ${escapeMarkup(data.mascotAnimal)}</h6>
+\t\t\t<p>${escapeMarkup(data.personalStatement)}</p>
+\t\t\t<figure>
+\t\t\t\t<img src="${escapeMarkup(data.img)}" alt="${escapeMarkup(data.pictureAlt)}">
+\t\t\t\t<figcaption>${escapeMarkup(data.caption)}</figcaption>
+\t\t\t</figure>
+\t\t\t<ul>
+\t\t\t\t<li><strong>Personal Background:</strong> ${escapeMarkup(data.personalBackground)}</li>
+\t\t\t\t<li><strong>Professional Background:</strong> ${escapeMarkup(data.professionalBackground)}</li>
+\t\t\t\t<li><strong>Academic Background:</strong> ${escapeMarkup(data.academicBackground)}</li>
+\t\t\t\t<li><strong>Primary Work Computer:</strong> ${escapeMarkup(data.primaryComputer)}</li>
+\t\t\t\t<li><strong>Primary Work Location:</strong> ${escapeMarkup(data.primaryLocation)}</li>
+\t\t\t\t<li><strong>Alternate Computer:</strong> ${escapeMarkup(data.alternateComputer)}</li>
+\t\t\t\t<li><strong>Courses I’m Taking:</strong>
+\t\t\t\t\t<ol>
+${courseItems}
+\t\t\t\t\t</ol>
+\t\t\t\t</li>
+${optionalItems}
+\t\t\t</ul>
+\t\t\t<blockquote>“${escapeMarkup(data.quote)}”<br>– ${escapeMarkup(data.quoteAuthor)}</blockquote>
+\t\t\t<p>${escapeMarkup(data.acknowledgment)} <em>${escapeMarkup(fullName)}, ${escapeMarkup(data.acknowledgmentDate)}</em></p>
+\t\t</main>
+\t\t<footer>
+${profileLinks}
+\t\t</footer>
+\t</body>
+</html>`;
 }
 
-function exportIntroduction(format) {
+function createXmlCode(data) {
+	const fields = Object.entries(data)
+		.filter(([key]) => key !== "courses" && key !== "footerLinks")
+		.map(([key, value]) => `\t<${key}>${escapeMarkup(value)}</${key}>`)
+		.join("\n");
+	const courses = data.courses.map((course) => `\t\t<course>
+\t\t\t<department>${escapeMarkup(course.department)}</department>
+\t\t\t<number>${escapeMarkup(course.number)}</number>
+\t\t\t<title>${escapeMarkup(course.title)}</title>
+\t\t\t<reason>${escapeMarkup(course.reason)}</reason>
+\t\t</course>`).join("\n");
+	const links = data.footerLinks.map((link) => `\t\t<link>
+\t\t\t<label>${escapeMarkup(link.label)}</label>
+\t\t\t<url>${escapeMarkup(link.url)}</url>
+\t\t</link>`).join("\n");
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<introduction>
+${fields}
+\t<courses>
+${courses}
+\t</courses>
+\t<footerLinks>
+${links}
+\t</footerLinks>
+</introduction>`;
+}
+
+function showGeneratedCode(format) {
 	const data = collectIntroductionData();
-	if (format === "json") {
-		downloadText("introduction.json", "application/json", JSON.stringify(data, null, 2));
-		return;
-	}
-	if (format === "xml") {
-		const fields = Object.entries(data)
-			.filter(([, value]) => !Array.isArray(value))
-			.map(([key, value]) => `  <${key}>${escapeMarkup(value)}</${key}>`)
-			.join("\n");
-		downloadText("introduction.xml", "application/xml", `<introduction>\n${fields}\n</introduction>\n`);
-		return;
-	}
-	const name = [data.firstName, data.middleName, data.lastName].filter(Boolean).map(escapeMarkup).join(" ");
-	const html = `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="UTF-8"><title>${name} | Introduction</title></head>\n<body><main><h1>${name}</h1><p>${escapeMarkup(data.personalStatement)}</p><blockquote>${escapeMarkup(data.quote)} — ${escapeMarkup(data.quoteAuthor)}</blockquote></main></body>\n</html>\n`;
-	downloadText("introduction.html", "text/html", html);
+	let code = createHtmlCode(data);
+	if (format === "json") code = JSON.stringify(data, null, 2);
+	if (format === "xml") code = createXmlCode(data);
+
+	document.getElementById("generated-code")?.remove();
+	const output = document.createElement("section");
+	output.id = "generated-code";
+	output.className = "generated-code";
+	const heading = document.createElement("h4");
+	heading.textContent = `Generated ${format.toUpperCase()}`;
+	const label = document.createElement("label");
+	label.htmlFor = "generated-code-text";
+	label.textContent = `Raw ${format.toUpperCase()} code`;
+	const textarea = document.createElement("textarea");
+	textarea.id = "generated-code-text";
+	textarea.rows = 24;
+	textarea.readOnly = true;
+	textarea.value = code;
+	label.appendChild(textarea);
+	output.append(heading, label);
+	form.appendChild(output);
+	textarea.focus();
 }
 
 function fileToDataUrl(file) {
@@ -289,6 +374,7 @@ async function submitIntroduction(event) {
 }
 
 function clearForm() {
+	document.getElementById("generated-code")?.remove();
 	form.querySelectorAll("input, textarea, select").forEach((control) => {
 		if (control.type === "file") control.value = "";
 		else control.value = "";
@@ -298,10 +384,11 @@ function clearForm() {
 loadDefaultCourses();
 addCourseButton.addEventListener("click", () => addCourse());
 clearButton.addEventListener("click", clearForm);
-document.getElementById("generate-html").addEventListener("click", () => exportIntroduction("html"));
-document.getElementById("generate-json").addEventListener("click", () => exportIntroduction("json"));
-document.getElementById("generate-xml").addEventListener("click", () => exportIntroduction("xml"));
+document.getElementById("generate-html").addEventListener("click", () => showGeneratedCode("html"));
+document.getElementById("generate-json").addEventListener("click", () => showGeneratedCode("json"));
+document.getElementById("generate-xml").addEventListener("click", () => showGeneratedCode("xml"));
 form.addEventListener("submit", submitIntroduction);
 form.addEventListener("reset", () => {
+	document.getElementById("generated-code")?.remove();
 	setTimeout(loadDefaultCourses, 0);
 });
