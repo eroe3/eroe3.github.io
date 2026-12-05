@@ -624,6 +624,94 @@ main > hr {
 	border-top: 4px double #49a6c8;
 }
 
+.gallery-controls,
+.profile-spotlight,
+.gallery-results {
+	max-width: 920px;
+}
+
+.gallery-controls {
+	padding: 1.25rem;
+	background: #e5f2f8;
+	border: 1px solid #91c8dc;
+	border-radius: 12px;
+}
+
+.gallery-control-grid {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr;
+	gap: 0.75rem;
+	align-items: end;
+}
+
+.gallery-control-grid label {
+	display: grid;
+	gap: 0.3rem;
+}
+
+.profile-spotlight {
+	padding: 1.25rem;
+	background: #c6e6f3;
+	border: 2px solid #49a6c8;
+	border-radius: 14px;
+}
+
+.profile-gallery {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.profile-card {
+	min-width: 0;
+	margin: 0;
+	padding: 1rem;
+	background: #f4faff;
+	border: 1px solid #91c8dc;
+	border-top: 5px solid #49a6c8;
+	border-radius: 12px;
+	box-shadow: 0 6px 14px rgba(23, 50, 77, 0.12);
+}
+
+.profile-card figure {
+	margin-top: 0;
+}
+
+.profile-card img {
+	width: 100%;
+	height: 260px;
+	object-fit: cover;
+}
+
+.profile-name {
+	margin-bottom: 0.5rem;
+	color: #174f73;
+}
+
+.profile-card details {
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #91c8dc;
+}
+
+.profile-card summary {
+	color: #075985;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.profile-card blockquote {
+	margin: 1rem 0;
+}
+
+.empty-gallery {
+	grid-column: 1 / -1;
+	padding: 1rem;
+	background: #fff2cd;
+	border: 1px solid #8a6411;
+	border-radius: 8px;
+}
+
 @media (max-width: 600px) {
 	body {
 		padding: 0 1.25rem 1.5rem;
@@ -665,5 +753,14 @@ main > hr {
 
 	.image-links {
 		grid-template-columns: 1fr 1fr;
+	}
+
+	.gallery-control-grid,
+	.profile-gallery {
+		grid-template-columns: 1fr;
+	}
+
+	.profile-card img {
+		height: auto;
 	}
 }

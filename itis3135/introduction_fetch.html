@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Ethan Roe's Ethereal Raven | ITIS3135 | Class Introduction Gallery</title>
+		<link rel="icon" href="images/roedigital.png">
+		<link rel="stylesheet" href="styles/default.css">
+		<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+		<script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<!-- Shared course header and navigation are loaded from the components folder. -->
+		<div data-include="components/header.html"></div>
+		<main>
+			<!-- IDs connect live API controls and output to JavaScript; classes style repeated profile cards; div elements group controls and the generated card grid. -->
+			<h2>Class Introduction Gallery</h2>
+			<img class="gallery-emblem" src="images/ethereal-raven-emblem.svg" alt="Ethereal Raven compass emblem">
+			<p>This live gallery transforms our class introduction submissions into searchable profiles. Explore classmates by name, username, mascot, course, personal statement, and quote, or choose a random spotlight to discover someone new.</p>
+
+			<section class="gallery-controls" aria-labelledby="gallery-tools-heading">
+				<h3 id="gallery-tools-heading">Explore the Class</h3>
+				<div class="gallery-control-grid">
+					<label for="profile-search">Search introductions
+						<input id="profile-search" type="search" placeholder="Name, mascot, course, or quote">
+					</label>
+					<label for="profile-sort">Sort profiles
+						<select id="profile-sort">
+							<option value="name">Name A–Z</option>
+							<option value="newest">Most Recently Updated</option>
+							<option value="username">Username A–Z</option>
+						</select>
+					</label>
+					<button id="random-profile" type="button" disabled>Spotlight a Random Classmate</button>
+				</div>
+				<p id="gallery-status" role="status" aria-live="polite">Loading introductions from the class server…</p>
+			</section>
+
+			<section id="profile-spotlight" class="profile-spotlight" aria-labelledby="spotlight-heading" hidden>
+				<h3 id="spotlight-heading">Classmate Spotlight</h3>
+				<div id="spotlight-content"></div>
+			</section>
+
+			<section class="gallery-results" aria-labelledby="gallery-heading">
+				<h3 id="gallery-heading">Class Profiles</h3>
+				<div id="profile-gallery" class="profile-gallery"></div>
+			</section>
+		</main>
+		<!-- Shared course footer is loaded from the components folder. -->
+		<div data-include="components/footer.html"></div>
+		<script src="scripts/HTMLInclude.min.js"></script>
+		<script src="scripts/introduction_fetch.js"></script>
+	</body>
+</html>
