@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Ethan Roe's Ethereal Raven | ITIS3135 | Everything Pictures</title>
+		<link rel="icon" href="images/roedigital.png">
+		<link rel="stylesheet" href="styles/default.css">
+		<script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
+		<script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<!-- Shared course header and primary/secondary navigation are loaded from the components folder. -->
+		<div data-include="components/header.html"></div>
+		<main>
+			<!-- Classes style repeated studies, articles, links, and comparisons; div elements group figures that must appear side by side with horizontal scrolling. No IDs or spans are needed. -->
+			<h2>Everything Pictures</h2>
+			<p>This page explores how image format, pixel dimensions, file size, color, and proportions affect pictures on the web. The comparisons show why correctly resizing the image file and preserving its aspect ratio usually creates a faster, sharper, and more professional result than forcing a large or distorted image into place with CSS.</p>
+
+			<section class="picture-study">
+				<h3>Manipulating a Detailed Mountain Photograph from Pexels</h3>
+				<p>I chose this photograph because its snowy mountains, clouds, dark trees, and fine rock textures make changes in color and resolution easy to see. Photographer <a href="https://www.pexels.com/photo/majestic-mountains-landscape-13652328/" target="_blank" rel="noopener">Samuel Hájnik shared it through Pexels</a> along with other outdoor and landscape photography. The original is a 6000 × 4000 JPEG, uses a 3:2 aspect ratio, and occupies approximately 2.32 MB.</p>
+
+				<article class="image-article">
+					<h4>Original Image and Alternate Formats</h4>
+					<p>Open each full-size version in a new tab to compare its format, color information, and file size.</p>
+					<nav class="image-links" aria-label="Mountain image formats">
+						<a href="images/majestic-mountains-landscape-13652328@samuel-hajnik_pexels.jpg" target="_blank">Original JPEG</a>
+						<a href="images/majestic-mountains-landscape-13652328@samuel-hajnik_pexels.gif" target="_blank">Original as GIF</a>
+						<a href="images/majestic-mountains-landscape-13652328-grayscale@samuel-hajnik_pexels.jpg" target="_blank">Grayscale JPEG</a>
+						<a href="images/majestic-mountains-landscape-13652328-black-and-white@samuel-hajnik_pexels.jpg" target="_blank">Black-and-White JPEG</a>
+					</nav>
+					<figure>
+						<a href="https://www.pexels.com/photo/majestic-mountains-landscape-13652328/" target="_blank" rel="noopener"><img src="images/majestic-mountains-landscape-13652328@samuel-hajnik_pexels.jpg" alt="Snow-covered mountains beneath clouds with dark trees in the foreground"></a>
+						<figcaption>The full-color 6000 × 4000 Pexels photograph by Samuel Hájnik.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Downsizing the Original with CSS</h4>
+					<p>The browser still downloads all 6000 × 4000 pixels, but an inline width displays the original at one-tenth of its natural width. Leaving the height unset preserves the 3:2 ratio.</p>
+					<figure>
+						<img src="images/majestic-mountains-landscape-13652328@samuel-hajnik_pexels.jpg" style="width: 600px; height: auto;" alt="Mountain landscape displayed smaller with proportional CSS">
+						<figcaption>CSS displays the large original at 600 × 400 while the 2.32 MB source still downloads.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Proper Reduction with an Image Editor</h4>
+					<p>This copy was physically reduced to 600 × 400 pixels before being placed on the page. It keeps the original proportions while requiring substantially less storage and download time.</p>
+					<figure>
+						<img src="images/majestic-mountains-landscape-13652328-600x400@samuel-hajnik_pexels.jpg" width="600" height="400" alt="Properly reduced mountain landscape">
+						<figcaption>A true 600 × 400 file: correct proportions, appropriate browser size, and no unnecessary full-resolution download.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Improper Image Proportions with CSS</h4>
+					<p>These four examples reuse the correctly reduced image but force one dimension smaller in two stages. Keeping one dimension fixed while changing the other turns the natural 3:2 landscape into visibly compressed shapes.</p>
+					<div class="comparison-strip">
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-css-600x268@samuel-hajnik_pexels.jpg" style="width: 600px; height: 268px;" alt="Mountain image compressed vertically by about one third">
+							<figcaption>600 × 268: the height is about 33% too small.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-css-600x180@samuel-hajnik_pexels.jpg" style="width: 600px; height: 180px;" alt="Mountain image severely compressed vertically">
+							<figcaption>600 × 180: a second reduction makes the scene extremely flat.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-css-402x400@samuel-hajnik_pexels.jpg" style="width: 402px; height: 400px;" alt="Mountain image compressed horizontally by about one third">
+							<figcaption>402 × 400: the width is about 33% too small.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-css-269x400@samuel-hajnik_pexels.jpg" style="width: 269px; height: 400px;" alt="Mountain image severely compressed horizontally">
+							<figcaption>269 × 400: the mountains become unnaturally narrow.</figcaption>
+						</figure>
+					</div>
+				</article>
+
+				<article class="image-article">
+					<h4>Improper Enlargement with CSS</h4>
+					<p>The second file contains only 150 × 100 pixels—25% of the reduced image's width and height—but CSS enlarges both files to the same display dimensions. The browser must invent missing pixels, so the smaller source looks softer.</p>
+					<div class="comparison-strip">
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-600x400@samuel-hajnik_pexels.jpg" style="width: 600px; height: 400px;" alt="Correct 600 by 400 mountain image">
+							<figcaption>Native 600 × 400 file displayed at 600 × 400.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/majestic-mountains-landscape-13652328-150x100@samuel-hajnik_pexels.jpg" style="width: 600px; height: 400px;" alt="Small mountain image enlarged to 600 by 400">
+							<figcaption>Native 150 × 100 file enlarged to 600 × 400, revealing reduced detail.</figcaption>
+						</figure>
+					</div>
+				</article>
+			</section>
+
+			<hr>
+
+			<section class="picture-study">
+				<h3>Testing Geometry with a Hand and Circular Flying Disc</h3>
+				<p>This photorealistic image was generated with OpenAI for this assignment and shows a hand holding a bright orange circular disc in a park. The disc provides an objective geometric reference: if its aspect ratio changes, the circle immediately becomes an oval, while distortion in the hand is less predictable. The original is a 1086 × 1448 PNG with a 3:4 aspect ratio and occupies approximately 2.31 MB.</p>
+
+				<article class="image-article">
+					<h4>Original Image and Alternate Formats</h4>
+					<p>These links compare the original PNG with GIF, grayscale PNG, and two-tone JPEG versions.</p>
+					<nav class="image-links" aria-label="Hand and disc image formats">
+						<a href="images/hand-holding-orange-disc@openai.png" target="_blank">Original PNG</a>
+						<a href="images/hand-holding-orange-disc@openai.gif" target="_blank">Original as GIF</a>
+						<a href="images/hand-holding-orange-disc-grayscale@openai.png" target="_blank">Grayscale PNG</a>
+						<a href="images/hand-holding-orange-disc-black-and-white@openai.jpg" target="_blank">Black-and-White JPEG</a>
+					</nav>
+					<figure>
+						<img src="images/hand-holding-orange-disc@openai.png" alt="Realistic hand holding a circular orange flying disc in a green park">
+						<figcaption>The full-color 1086 × 1448 AI-generated PNG keeps the disc circular and the hand proportional.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Downsizing the Original with CSS</h4>
+					<p>An inline width reduces the displayed image to 600 pixels while an automatic height preserves its 3:4 ratio. The browser still downloads the full 2.31 MB PNG.</p>
+					<figure>
+						<img src="images/hand-holding-orange-disc@openai.png" style="width: 600px; height: auto;" alt="Hand and circular disc displayed smaller with proportional CSS">
+						<figcaption>The full-resolution source is visually reduced without turning the circular disc into an oval.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Proper Reduction with an Image Editor</h4>
+					<p>This copy was physically reduced to 600 × 800 pixels. It preserves the original 3:4 ratio and is better suited to normal browser display.</p>
+					<figure>
+						<img src="images/hand-holding-orange-disc-600x800@openai.png" width="600" height="800" alt="Properly reduced hand and circular disc image">
+						<figcaption>A properly reduced 600 × 800 PNG maintains the hand and disc proportions.</figcaption>
+					</figure>
+				</article>
+
+				<article class="image-article">
+					<h4>Improper Image Proportions with CSS</h4>
+					<p>The circular disc exposes every forced change in aspect ratio. Two examples reduce the height while two reduce the width, with increasingly obvious geometric distortion.</p>
+					<div class="comparison-strip">
+						<figure>
+							<img src="images/hand-holding-orange-disc-css-600x536@openai.png" style="width: 600px; height: 536px;" alt="Hand and disc image compressed vertically by about one third">
+							<figcaption>600 × 536: reduced height makes the disc wide and oval.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/hand-holding-orange-disc-css-600x359@openai.png" style="width: 600px; height: 359px;" alt="Hand and disc image severely compressed vertically">
+							<figcaption>600 × 359: the disc is flattened even further.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/hand-holding-orange-disc-css-402x800@openai.png" style="width: 402px; height: 800px;" alt="Hand and disc image compressed horizontally by about one third">
+							<figcaption>402 × 800: reduced width makes the disc tall and narrow.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/hand-holding-orange-disc-css-269x800@openai.png" style="width: 269px; height: 800px;" alt="Hand and disc image severely compressed horizontally">
+							<figcaption>269 × 800: the circular reference becomes an extreme vertical oval.</figcaption>
+						</figure>
+					</div>
+				</article>
+
+				<article class="image-article">
+					<h4>Improper Enlargement with CSS</h4>
+					<p>The 150 × 200 copy has only one-sixteenth as many pixels as the 600 × 800 version. Enlarging it to the same dimensions exposes blur and lost edge detail around the hand and disc.</p>
+					<div class="comparison-strip">
+						<figure>
+							<img src="images/hand-holding-orange-disc-600x800@openai.png" style="width: 600px; height: 800px;" alt="Correct 600 by 800 hand and disc image">
+							<figcaption>Native 600 × 800 file displayed at its intended size.</figcaption>
+						</figure>
+						<figure>
+							<img src="images/hand-holding-orange-disc-150x200@openai.png" style="width: 600px; height: 800px;" alt="Small hand and disc image enlarged to 600 by 800">
+							<figcaption>Native 150 × 200 file enlarged to 600 × 800, causing visible softness.</figcaption>
+						</figure>
+					</div>
+				</article>
+			</section>
+		</main>
+		<!-- Shared course footer is loaded from the components folder. -->
+		<div data-include="components/footer.html"></div>
+		<script src="scripts/HTMLInclude.min.js"></script>
+	</body>
+</html>
